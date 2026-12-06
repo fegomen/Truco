@@ -138,7 +138,7 @@ button:disabled{opacity:.45;cursor:default}
 .tA .lb{color:var(--a)}.tB .lb{color:var(--b)}
 .fos{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;min-height:18px;align-items:center}
 .fos .sep{width:2px;height:16px;background:var(--mut);margin:0 3px;opacity:.6}
-.mesa{position:relative;height:clamp(470px,132vw,640px);margin:4px -4px 12px;background:radial-gradient(ellipse at 50% 42%,#2f8a59,var(--felt) 55%,#123a25 125%);border:12px solid var(--wood);border-radius:48%/40%;box-shadow:inset 0 0 50px rgba(0,0,0,.4),0 6px 0 rgba(0,0,0,.3)}
+.mesa{position:relative;height:clamp(500px,145vw,680px);margin:4px -4px 12px;background:radial-gradient(ellipse at 50% 42%,#2f8a59,var(--felt) 55%,#123a25 125%);border:12px solid var(--wood);border-radius:48%/40%;box-shadow:inset 0 0 50px rgba(0,0,0,.4),0 6px 0 rgba(0,0,0,.3)}
 .pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;width:min(30%,150px);z-index:1}
 .nm{max-width:100%;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:2px solid transparent}
 .pl.tA .nm{color:var(--a)}.pl.tB .nm{color:var(--b)}
@@ -146,22 +146,35 @@ button:disabled{opacity:.45;cursor:default}
 .pl.turn .nm{background:var(--ink);color:#1b120a;border-color:var(--hot);animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(255,107,74,.35)}}
 .mano{font-size:11px;background:var(--hot);color:#fff;border-radius:6px;padding:0 5px;margin-left:4px}
-.slot{width:clamp(58px,17vw,88px);aspect-ratio:2/3;border-radius:8px;border:2px dashed rgba(255,255,255,.18);display:grid;place-items:center}
-.slot .card{width:100%;height:100%;animation:drop .25s ease-out}
-@keyframes drop{from{transform:translateY(-14px) scale(1.08);opacity:0}}
-.olds{display:flex;gap:3px}
-.olds .card{width:18px;height:27px;border-radius:3px}
+.row{display:flex;gap:4px}.row.col{flex-direction:column}
+.slot{width:var(--cw,56px);aspect-ratio:207/319;border-radius:6px;border:2px dashed rgba(255,255,255,.16)}
+.slot .card{width:100%;height:100%;border-radius:6px;animation:drop .25s ease-out}
+.slot.now .card{box-shadow:0 0 0 2px var(--a),0 4px 8px rgba(0,0,0,.4)}
+@keyframes drop{from{transform:translateY(-14px) scale(1.1);opacity:0}}
+.canto{background:rgba(0,0,0,.55);border-radius:18px;padding:10px 14px;border:3px solid var(--a);animation:pop .3s ease-out}
+.canto .who{font-size:13px;color:var(--mut)}.canto .resp{font-size:13px;font-weight:700;margin-top:2px}
+.canto .txt{font-family:"Alfa Slab One",serif;font-size:clamp(22px,7vw,34px);line-height:1.05;color:var(--a)}
+.canto.tru{border-color:var(--hot)}.canto.tru .txt{color:#ff8a6e}
+.shout{pointer-events:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;min-width:62%;text-align:center;padding:14px 18px;border-radius:22px;background:#1b120a;border:4px solid var(--a);box-shadow:0 12px 30px rgba(0,0,0,.55);animation:pop .3s ease-out}
+.shout .who{font-weight:700;color:var(--mut);font-size:15px}
+.shout .txt{font-family:"Alfa Slab One",serif;font-size:clamp(30px,10vw,48px);line-height:1.05;color:var(--a)}
+.shout.tru{border-color:var(--hot)}.shout.tru .txt{color:#ff8a6e}
+.shout.yes{border-color:#7fd87f}.shout.yes .txt{color:#9be29b}
+.shout.no{border-color:#ff9c86}.shout.no .txt{color:#ffb4a3}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.6);opacity:0}}
+.canto{animation:none}
 .backs{font-size:11px;color:var(--mut);min-height:14px}
-.mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38%;text-align:center;display:grid;gap:6px;justify-items:center}
-.mid .bz{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
-.dot{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.35)}
+.mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:64%;text-align:center;z-index:4}
+.stat{background:rgba(0,0,0,.28);border-radius:14px;padding:8px 12px;margin:-4px 0 12px;text-align:center;display:grid;gap:5px;justify-items:center}
+.stat .bz{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.dot{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.15)}
 .dot.A{background:var(--a);color:#3a2600}.dot.B{background:var(--b);color:#062a44}
-.mid .msg{font-size:15px;font-weight:700;line-height:1.25}
-.mid .em{font-size:12px;color:var(--mut);line-height:1.25}
-.card{position:relative;border-radius:8px;box-shadow:0 3px 6px rgba(0,0,0,.35);flex:none;background:#fbf6e6}
-.card svg{display:block;width:100%;height:100%}
+.stat .msg{font-size:17px;font-weight:700;line-height:1.25}
+.stat .em{font-size:13px;color:var(--mut);line-height:1.3}
+.card{position:relative;border-radius:8px;box-shadow:0 3px 6px rgba(0,0,0,.35);flex:none;background:#fff;overflow:hidden}
+.card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
 .hand{display:flex;gap:10px;justify-content:center;min-height:150px;padding-top:16px}
-.hc{width:clamp(92px,28vw,136px);aspect-ratio:2/3;transition:transform .15s;cursor:pointer;border-radius:10px}
+.hc{width:clamp(92px,28vw,136px);aspect-ratio:207/319;transition:transform .15s;cursor:pointer;border-radius:10px}
 .hc .card{width:100%;height:100%;border-radius:10px}
 .hc.sel{transform:translateY(-16px)}.hc.sel .card{box-shadow:0 0 0 4px var(--a),0 10px 16px rgba(0,0,0,.45)}
 .hc:focus-visible{outline:3px solid var(--a);outline-offset:3px}
@@ -193,8 +206,10 @@ button:disabled{opacity:.45;cursor:default}
 </style>
 <div class="score" id="score"></div>
 <div class="mesa" id="mesa"></div>
+<div class="stat" id="stat"></div>
 <div id="call"></div>
 <div class="mine" id="mine"></div>
+<p style="font-size:12px;color:var(--mut);margin:14px 0 0">Cartas: baraja española de Basquetteur, <a style="color:inherit" href="https://commons.wikimedia.org/wiki/File:Baraja_espa%C3%B1ola_completa.png">Wikimedia Commons</a>, licencia CC BY-SA.</p>
 <div class="foot"><button id="histb">Ver lo que pasó</button><button id="relobby" class="hide">Volver a armar la mesa</button><button id="leave2">Salir de la mesa</button></div>
 </section>
 </div>
@@ -218,6 +233,7 @@ const trucoVal=l=>l===0?1:l+1;
 const tName=t=>'Equipo '+'AB'[t];
 const initState=()=>({v:0,phase:'lobby',players:[],target:30,score:[0,0],hand:null,lastMano:null,winner:null,log:[]});
 function shuffle(){const d=DECK.slice(),r=new Uint32Array(d.length);crypto.getRandomValues(r);for(let i=d.length-1;i>0;i--){const j=r[i]%(i+1);[d[i],d[j]]=[d[j],d[i]]}return d}
+function shout(S,p,txt,k){S.shout={n:((S.shout&&S.shout.n)||0)+1,by:p,txt,k}}
 function log(S,t){S.log=[t,...(S.log||[])].slice(0,40)}
 function newHand(S){const N=S.players.length;const mano=S.lastMano==null?0:(S.lastMano+1)%N;S.lastMano=mano;const d=shuffle();const hands=S.players.map((_,i)=>d.slice(i*3,i*3+3));
  S.hand={mano,hands,orig:hands.map(h=>h.slice()),bazas:[{lead:mano,plays:[]}],results:[],turn:mano,truco:{level:0,owner:null},tp:null,env:{state:'open',calls:[],team:null,by:null,res:null},over:null};
@@ -260,13 +276,13 @@ function apply(S,p,a){const Nm=S.players,N=Nm.length;
  if(S.phase!=='playing'||!S.hand)return 'La mano ya terminó';const H=S.hand;
  if(a.t==='play'){if(!playOK(S,p,a.c))return 'No es tu turno';H.hands[p]=H.hands[p].filter(c=>c!==a.c);const b=H.bazas[H.bazas.length-1];b.plays.push({p,c:a.c});
   if(b.plays.length<N)H.turn=(p+1)%N;else resolveBaza(S);return}
- if(a.t==='env'){if(!envOK(S,p,a.k))return 'Ya no se puede cantar eso';const E=H.env;if(E.state!=='pending'){E.state='pending';E.calls=[]}E.calls.push(a.k);E.team=T(p);E.by=p;log(S,`${Nm[p]} cantó ${CALLN[a.k]}`);return}
- if(a.t==='truco'){const l=trucoOK(S,p);if(!l)return 'Ya no se puede cantar eso';if(H.tp)H.truco.level=H.tp.level;H.tp={level:l,team:T(p),by:p};log(S,`${Nm[p]} cantó ${TRUN[l]}`);return}
- if(a.t==='quiero'||a.t==='noquiero'){if(!respondOK(S,p))return 'Ya respondieron';const yes=a.t==='quiero';
+ if(a.t==='env'){if(!envOK(S,p,a.k))return 'Ya no se puede cantar eso';const E=H.env;if(E.state!=='pending'){E.state='pending';E.calls=[]}E.calls.push(a.k);E.team=T(p);E.by=p;shout(S,p,'¡'+CALLN[a.k]+'!','env');log(S,`${Nm[p]} cantó ${CALLN[a.k]}`);return}
+ if(a.t==='truco'){const l=trucoOK(S,p);if(!l)return 'Ya no se puede cantar eso';if(H.tp)H.truco.level=H.tp.level;H.tp={level:l,team:T(p),by:p};shout(S,p,'¡'+TRUN[l]+'!','tru');log(S,`${Nm[p]} cantó ${TRUN[l]}`);return}
+ if(a.t==='quiero'||a.t==='noquiero'){if(!respondOK(S,p))return 'Ya respondieron';const yes=a.t==='quiero';shout(S,p,yes?'¡Quiero!':'¡No quiero!',yes?'yes':'no');
   if(H.env.state==='pending')return resolveEnv(S,yes,p);
   if(yes){H.truco.level=H.tp.level;H.truco.owner=T(p);H.tp=null;if(H.env.state==='open')H.env.state='closed';log(S,`${Nm[p]}: quiero el ${TRUN[H.truco.level]}`);return}
   const t=H.tp.team,pts=trucoVal(H.tp.level-1);log(S,`${Nm[p]}: no quiero`);return endHand(S,t,pts,`No quisieron el ${TRUN[H.tp.level]}`)}
- if(a.t==='mazo'){if(!mazoOK(S,p))return 'Ahora no';const t=1-T(p);const pts=H.tp&&H.tp.team===t?trucoVal(H.tp.level-1):trucoVal(H.truco.level);return endHand(S,t,pts,`${Nm[p]} se fue al mazo`)}
+ if(a.t==='mazo'){if(!mazoOK(S,p))return 'Ahora no';shout(S,p,'Me voy al mazo','no');const t=1-T(p);const pts=H.tp&&H.tp.team===t?trucoVal(H.tp.level-1):trucoVal(H.truco.level);return endHand(S,t,pts,`${Nm[p]} se fue al mazo`)}
  return 'x'}
 /* ===== fin reglas ===== */
 
@@ -275,7 +291,7 @@ const $=s=>document.querySelector(s);
 const PFX='trucoar-mza-v1-';
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
-let sel=null,ROLE='none',S=null,me=null,code='',myName=ls.get('truco-name')||'',peer=null,conn=null,conns=new Map(),online=[],netMsg='',retryT=null;
+let seenShout=null,shoutUntil=0,shoutT=null,sel=null,ROLE='none',S=null,me=null,code='',myName=ls.get('truco-name')||'',peer=null,conn=null,conns=new Map(),online=[],netMsg='',retryT=null;
 
 /* ================= anfitrión ================= */
 function hostSeat(){return S.players.findIndex(n=>n.toLowerCase()===myName.toLowerCase())}
@@ -324,22 +340,8 @@ let flashT=null;function flash(t){const st=$('#st');st.textContent=t;st.style.co
 function status(){$('#st').textContent=netMsg||(ROLE==='host'?`Mesa ${code} · ${online.length} conectados`:ROLE==='client'?`Mesa ${code} · en vivo`:'')}
 
 /* ================= dibujo ================= */
-const PIPS={1:[[50,75,64]],2:[[50,44,38],[50,106,38]],3:[[50,36,32],[50,75,32],[50,114,32]],4:[[31,46,32],[69,46,32],[31,104,32],[69,104,32]],5:[[31,40,28],[69,40,28],[50,75,28],[31,110,28],[69,110,28]],6:[[31,36,27],[69,36,27],[31,75,27],[69,75,27],[31,114,27],[69,114,27]],7:[[31,34,25],[69,34,25],[50,55,25],[31,78,25],[69,78,25],[31,114,25],[69,114,25]]};
-const TALL={1:[[50,75,104]],2:[[36,75,92],[64,75,92]],3:[[28,75,88],[50,75,88],[72,75,88]],4:[[34,46,52],[66,46,52],[34,104,52],[66,104,52]],5:[[28,46,52],[50,46,52],[72,46,52],[36,104,52],[64,104,52]],6:[[28,46,52],[50,46,52],[72,46,52],[28,104,52],[50,104,52],[72,104,52]],7:[[28,46,52],[50,46,52],[72,46,52],[22,104,50],[41,104,50],[59,104,50],[78,104,50]]};
-const ROBE={o:'#b8322a',c:'#2f5fa8',e:'#a12a3a',b:'#3f7a2c'};
-function figure(n,s){const r=ROBE[s];let f='';
- if(n===11){f+=`<path d="M24 128 L30 98 Q22 86 30 74 Q40 62 54 68 L64 80 Q70 88 62 90 L54 86 L52 128Z" fill="#8a5a33" stroke="#4a2c12" stroke-width="1.2"/><circle cx="34" cy="80" r="1.8" fill="#2a1608"/><path d="M40 66 Q44 58 50 62" stroke="#4a2c12" stroke-width="2" fill="none"/>
-  <path d="M46 72 Q58 62 72 70 L70 96 L50 96Z" fill="${r}" stroke="#3a1a10" stroke-width="1"/><circle cx="60" cy="54" r="9" fill="#f2cfa6" stroke="#8a5a3a"/><path d="M50 52 Q60 38 71 50 Q60 46 50 52Z" fill="${r}"/>
-  <use href="#s-${s}" x="66" y="64" width="22" height="30"/>`}
- else{f+=`<path d="M26 128 L32 74 Q50 64 68 74 L74 128Z" fill="${r}" stroke="#3a1a10" stroke-width="1.2"/><path d="M32 96 H68" stroke="url(#gGold)" stroke-width="4"/><path d="M38 72 Q50 80 62 72" stroke="url(#gGold)" stroke-width="3" fill="none"/><circle cx="50" cy="56" r="11" fill="#f2cfa6" stroke="#8a5a3a"/><circle cx="46" cy="55" r="1.2" fill="#2a1608"/><circle cx="54" cy="55" r="1.2" fill="#2a1608"/>`;
-  if(n===12)f+=`<path d="M39 46 L40 33 L45 40 L50 30 L55 40 L60 33 L61 46Z" fill="url(#gGold)" stroke="#6e4800"/><path d="M41 60 Q50 74 59 60 Q55 66 50 66 Q45 66 41 60Z" fill="#8a5a3a"/>`;
-  else f+=`<path d="M37 52 Q40 38 52 39 Q64 40 64 50 Q56 44 37 52Z" fill="${r}" stroke="#3a1a10"/><path d="M60 42 l8 -6" stroke="#f6d36a" stroke-width="2"/>`;
-  f+=`<use href="#s-${s}" x="${s==='e'||s==='b'?60:58}" y="${s==='e'||s==='b'?62:82}" width="${s==='e'||s==='b'?20:22}" height="${s==='e'||s==='b'?52:24}"/>`}
- return f}
-const card=c=>{const n=parseInt(c),s=c.slice(-1);if(!SUITN[s])return '';const col=SUITCOL[s];const g={o:1,c:2,e:3,b:4}[s];
- let gaps='';for(let k=0;k<g;k++){const x=50+(k-(g-1)/2)*9-3;gaps+=`<rect x="${x}" y="5" width="6" height="4" fill="#fbf6e6"/><rect x="${x}" y="141" width="6" height="4" fill="#fbf6e6"/>`}
- let body='';if(n>=10)body=figure(n,s);else {const tall=s==='e'||s==='b';for(const[x,y,z]of (tall?TALL:PIPS)[n]){const w=tall?z*.36:z,h=z;body+=`<use href="#s-${s}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}"/>`}}
- return `<div class="card" aria-label="${n} de ${SUITN[s]}"><svg viewBox="0 0 100 150"><rect x="1" y="1" width="98" height="148" rx="8" fill="#fbf6e6" stroke="#d8c89c"/><rect x="7" y="7" width="86" height="136" rx="5" fill="none" stroke="${col}" stroke-width="1.8"/>${gaps}${body}<text x="11" y="27" font-size="20" font-family="Alfa Slab One,Georgia,serif" fill="${col}">${n}</text><text x="89" y="138" text-anchor="end" font-size="20" font-family="Alfa Slab One,Georgia,serif" fill="${col}">${n}</text></svg></div>`};
+const card=c=>{const n=parseInt(c),s=c.slice(-1);if(!SUITN[s])return '';return `<div class="card"><img src="cartas/${n}${s}.webp" alt="${n} de ${SUITN[s]}" draggable="false"></div>`};
+for(const c of DECK){const im=new Image();im.src=`cartas/${c}.webp`}
 function fos(n,target){let o='';const g=Math.ceil(n/5);for(let i=0;i<g;i++){const k=Math.min(5,n-i*5);const L=[[3,3,15,3],[15,3,15,15],[15,15,3,15],[3,15,3,3],[3,3,15,15]].slice(0,k).map(l=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}"/>`).join('');
  o+=`<svg width="18" height="18" viewBox="0 0 18 18" stroke="#f3d48a" stroke-width="2" stroke-linecap="round">${L}</svg>`;if(target===30&&i===2&&g>3)o+='<span class="sep"></span>'}return o}
 const teamLbl=t=>me!=null&&me>=0?(t===T(me)?'Nosotros':'Ellos'):tName(t);
@@ -369,11 +371,9 @@ function renderGame(){const H=S.hand,Nm=S.players,N=Nm.length,m=me,base=m!=null&
  const order=m!=null&&m>=0?[T(m),1-T(m)]:[0,1];
  $('#score').innerHTML=order.map(t=>`<div class="tm t${'AB'[t]}"><div class="rw"><span class="lb">${teamLbl(t)}</span><b>${S.score[t]}</b></div><div class="who">${Nm.filter((_,i)=>T(i)===t).map(esc).join(' · ')}</div><div class="fos">${fos(S.score[t],S.target)}</div></div>`).join('');
  let html='';
- if(H)for(let i=0;i<N;i++){const r=(i-base+N)%N,ang=2*Math.PI*r/N,x=50+35*Math.sin(ang),y=50+34*Math.cos(ang);
-  let cur=H.bazas.length-1;if(!H.bazas[cur].plays.length&&cur>0)cur--;
-  const pc=H.bazas[cur].plays.find(q=>q.p===i);
-  const olds=H.bazas.slice(0,cur).map(b=>{const q=b.plays.find(x=>x.p===i);return q?card(q.c):''}).join('');
-  const cards=`<div class="slot">${pc?card(pc.c):''}</div>${olds?`<div class="olds">${olds}</div>`:''}`;
+ if(H)for(let i=0;i<N;i++){const r=(i-base+N)%N,ang=2*Math.PI*r/N,x=50+(N===6?32:34)*Math.sin(ang),y=50+(N===6?37:37)*Math.cos(ang);
+  const side=N===4&&r%2===1;
+  const cards=`<div class="row${side?' col':''}">${[0,1,2].map(k=>{const b=H.bazas[k];const q=b&&b.plays.find(x=>x.p===i);const last=q&&k===H.bazas.length-1;return `<div class="slot${last?' now':''}">${q?card(q.c):''}</div>`}).join('')}</div>`;
   const turn=S.phase==='playing'&&!H.tp&&H.env.state!=='pending'&&H.turn===i;const off=!online.includes(Nm[i].toLowerCase());
   html+=`<div class="pl t${'AB'[T(i)]}${turn?' turn':''}${off?' off':''}" style="left:${x}%;top:${y}%"><div class="nm">${esc(Nm[i])}${i===m?' (vos)':''}${H.mano===i?'<span class="mano">mano</span>':''}</div>${cards}${off?'<div class="backs">desconectado</div>':''}</div>`}
  const res=H?H.results.map((r,i)=>`<span class="dot ${r==='P'?'':'AB'[r]}">${i+1}: ${r==='P'?'parda':teamLbl(r)}</span>`).join(''):'';
@@ -382,9 +382,16 @@ function renderGame(){const H=S.hand,Nm=S.players,N=Nm.length,m=me,base=m!=null&
  else if(S.phase==='gameEnd')msg=`¡Ganó ${teamLbl(S.winner)}!`;
  const R=H&&H.env.res;const em=R?(R.no?`Envido no querido: ${teamLbl(R.win)} +${R.pts}`:`Envido: ${esc(Nm[R.best[0].p])} ${R.best[0].v} · ${esc(Nm[R.best[1].p])} ${R.best[1].v} → ${teamLbl(R.win)} +${R.pts}`):'';
  const tl=H&&H.truco.level?`<div class="em">Se juega por ${trucoVal(H.truco.level)} (${TRUN[H.truco.level]} querido)</div>`:'';
- html+=`<div class="mid"><div class="bz">${res}</div><div class="msg">${msg}</div>${em?`<div class="em">${em}</div>`:''}${tl}</div>`;
- $('#mesa').innerHTML=html;
- let call='';if(S.phase==='playing'&&H){const E=H.env;
+ let big='';if(S.phase==='playing'&&H){const E=H.env;
+  if(E.state==='pending')big=`<div class="canto env"><div class="who">${esc(Nm[E.by])} cantó</div><div class="txt">${E.calls.map(k=>CALLN[k]).join(' + ')}</div><div class="resp">Responde ${teamLbl(1-E.team)}</div></div>`;
+  else if(H.tp)big=`<div class="canto tru"><div class="who">${esc(Nm[H.tp.by])} cantó</div><div class="txt">¡${TRUN[H.tp.level]}!</div><div class="resp">Responde ${teamLbl(1-H.tp.team)}</div></div>`}
+ if(big)html+=`<div class="mid">${big}</div>`;
+ $('#stat').innerHTML=`<div class="msg">${msg}</div>${res?`<div class="bz">${res}</div>`:''}${em?`<div class="em">${em}</div>`:''}${tl}`;
+ const sh=S.shout;if(sh&&seenShout===null)seenShout=sh.n;
+ if(sh&&sh.n!==seenShout){seenShout=sh.n;shoutUntil=Date.now()+2600;clearTimeout(shoutT);shoutT=setTimeout(render,2700)}
+ if(sh&&Date.now()<shoutUntil)html+=`<div class="shout ${sh.k}" role="status"><div class="who">${esc(Nm[sh.by]||'')}</div><div class="txt">${esc(sh.txt)}</div></div>`;
+ $('#mesa').style.setProperty('--cw',N===2?'min(22vw,96px)':N===4?'min(14vw,62px)':'min(12.4vw,56px)');$('#mesa').innerHTML=html;
+ let call='';if(false){const E=H.env;
   if(E.state==='pending')call=`<div class="call"><div class="t">${E.calls.map(k=>CALLN[k]).join(' · ')}</div><div class="s">Lo cantó ${esc(Nm[E.by])}. Responde ${teamLbl(1-E.team)}.</div></div>`;
   else if(H.tp)call=`<div class="call"><div class="t">¡${TRUN[H.tp.level]}!</div><div class="s">Lo cantó ${esc(Nm[H.tp.by])}. Responde ${teamLbl(1-H.tp.team)}.</div></div>`}
  $('#call').innerHTML=call;
